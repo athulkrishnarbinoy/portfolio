@@ -618,10 +618,9 @@
     .more-work-chevron { display: inline-block; }
     .more-work[open] .more-work-chevron { transform: rotate(180deg); }
     .more-work-grid { margin: 12px 0 16px; }
-    .extra-work-cover { background: var(--mint); border-radius: 13px; padding: 16px; min-height: 110px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; color: var(--ink); }
-    .extra-work-cover strong { align-self: flex-end; color: var(--teal); font-size: 42px; line-height: 1; }
-    .extra-work-card:nth-child(even) .extra-work-cover { background: var(--peach); }
-    .more-work-profile { display: inline-block; padding: 9px 0; }
+    .more-work-grid[hidden] { display: none; }
+    .more-work-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 14px; }
+    .more-work-links a { padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
     .photo-link:focus-visible .zoom-badge { opacity: 1; transform: scale(1); }
     #work .thumb { aspect-ratio: 5 / 4; }
     #photo .thumb { aspect-ratio: 4 / 5; }
@@ -800,10 +799,6 @@
         <div class="card-body"><h3>Fortinet × Carolina Panthers</h3><p class="small">Display ad design</p></div>
       </article>
 
-      <article class="card work-card" data-cat="brand-print" tabindex="0" data-project-link="https://www.behance.net/gallery/257543089/ROLL-UP-BANNER-NURSERY-EVENTS-DRAWINGS-BY-ME">
-        <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/944f22257543089.Y3JvcCw4MDgsNjMyLDAsMA.png" alt="Nursery Event Roll-Up Banner" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/257543089/ROLL-UP-BANNER-NURSERY-EVENTS-DRAWINGS-BY-ME" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
-        <div class="card-body"><h3>Nursery Event Roll-Up Banner</h3><p class="small">Print</p></div>
-      </article>
 
       <article class="card work-card" data-cat="digital" tabindex="0" data-project-link="https://www.behance.net/gallery/200663457/Instagram-Stories">
         <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/6980ca200663457.Y3JvcCwxMDIyNyw4MDAwLDAsMA.png" alt="Instagram Stories" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/200663457/Instagram-Stories" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
@@ -820,29 +815,29 @@
         <div class="card-body"><h3>Digital Marketing Ads</h3><p class="small">Digital · Meta Ads</p></div>
       </article>
 
-      <article class="card work-card" data-cat="digital" tabindex="0" data-project-link="https://www.behance.net/gallery/238811147/Greeting-Posts">
-        <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/fbfc4c238811147.Y3JvcCwzODM1LDMwMDAsODI1LDA.png" alt="Greeting Posts" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/238811147/Greeting-Posts" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
-        <div class="card-body"><h3>Greeting Posts</h3><p class="small">Digital · Social</p></div>
-      </article>
 
-      <article class="card work-card" data-cat="digital" tabindex="0" data-project-link="https://www.behance.net/gallery/160470161/youtube-thumbails">
-        <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/935568160470161.Y3JvcCwxNDc0LDExNTMsMTg5LDA.png" alt="YouTube Thumbnails" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/160470161/youtube-thumbails" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
-        <div class="card-body"><h3>YouTube Thumbnails</h3><p class="small">Digital · Video</p></div>
-      </article>
     </div>
     <details class="more-work" id="more-behance">
       <summary class="portfolio-outlink">More projects on Behance <span class="more-work-chevron" aria-hidden="true">▾</span></summary>
       <div class="grid more-work-grid">
-        <a class="card work-card extra-work-card" href="https://www.behance.net/gallery/150191195/Social-Media-ADs-For-PWIP-on-3-sizes" target="_blank" rel="noopener noreferrer">
-          <div class="extra-work-cover" aria-hidden="true"><span>BEHANCE PROJECT</span><strong>01</strong><span>↗</span></div>
-          <div class="card-body"><h3>PWIP Social Media Ads</h3><p class="small">Digital · Three ad formats</p></div>
-        </a>
-        <a class="card work-card extra-work-card" href="https://www.behance.net/gallery/156278749/Sunboard" target="_blank" rel="noopener noreferrer">
-          <div class="extra-work-cover" aria-hidden="true"><span>BEHANCE PROJECT</span><strong>02</strong><span>↗</span></div>
-          <div class="card-body"><h3>Sunboard</h3><p class="small">Print · Signage design</p></div>
-        </a>
+        <article class="card work-card" data-cat="brand-print" tabindex="0" data-project-link="https://www.behance.net/gallery/257543089/ROLL-UP-BANNER-NURSERY-EVENTS-DRAWINGS-BY-ME">
+          <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/944f22257543089.Y3JvcCw4MDgsNjMyLDAsMA.png" alt="Nursery Event Roll-Up Banner" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/257543089/ROLL-UP-BANNER-NURSERY-EVENTS-DRAWINGS-BY-ME" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
+          <div class="card-body"><h3>Nursery Event Roll-Up Banner</h3><p class="small">Print</p></div>
+        </article>
+        <article class="card work-card" data-cat="digital" tabindex="0" data-project-link="https://www.behance.net/gallery/238811147/Greeting-Posts">
+          <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/fbfc4c238811147.Y3JvcCwzODM1LDMwMDAsODI1LDA.png" alt="Greeting Posts" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/238811147/Greeting-Posts" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
+          <div class="card-body"><h3>Greeting Posts</h3><p class="small">Digital · Social</p></div>
+        </article>
+        <article class="card work-card" data-cat="digital" tabindex="0" data-project-link="https://www.behance.net/gallery/160470161/youtube-thumbails">
+          <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/935568160470161.Y3JvcCwxNDc0LDExNTMsMTg5LDA.png" alt="YouTube Thumbnails" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/160470161/youtube-thumbails" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
+          <div class="card-body"><h3>YouTube Thumbnails</h3><p class="small">Digital · Video</p></div>
+        </article>
       </div>
-      <a class="portfolio-outlink more-work-profile" href="https://www.behance.net/athulkrishna50" target="_blank" rel="noopener noreferrer">See all projects on Behance <span aria-hidden="true">↗</span></a>
+      <div class="more-work-links">
+        <a class="portfolio-outlink" href="https://www.behance.net/athulkrishna50" target="_blank" rel="noopener noreferrer">See all projects on Behance <span aria-hidden="true">↗</span></a>
+        <a href="https://www.behance.net/gallery/150191195/Social-Media-ADs-For-PWIP-on-3-sizes" target="_blank" rel="noopener noreferrer">PWIP Social Media Ads ↗</a>
+        <a href="https://www.behance.net/gallery/156278749/Sunboard" target="_blank" rel="noopener noreferrer">Sunboard ↗</a>
+      </div>
     </details>
   </section>
 
@@ -916,6 +911,26 @@
         <div class="card-body"><h3>Dog in Sunlight</h3><p class="small">Animals</p></div>
       </a>
     </div>
+    <details class="more-work" id="more-pexels">
+      <summary class="portfolio-outlink">More photos on Pexels <span class="more-work-chevron" aria-hidden="true">▾</span></summary>
+      <div class="grid more-work-grid">
+        <a class="card work-card photo-link" href="https://www.pexels.com/photo/beach-photoshoot-for-selfie-tea-27509155/" target="_blank" rel="noopener noreferrer" aria-label="Selfie Tea at Sunset on Pexels (opens in a new tab)">
+          <span class="zoom-badge" aria-hidden="true">↗</span>
+          <div class="thumb"><img src="https://images.pexels.com/photos/27509155/pexels-photo-27509155.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720" alt="Tea on a sandy beach at sunset" loading="lazy"></div>
+          <div class="card-body"><h3>Selfie Tea at Sunset</h3><p class="small">Product photography</p></div>
+        </a>
+        <a class="card work-card photo-link" href="https://www.pexels.com/photo/product-photoshoot-for-selfie-tea-27509152/" target="_blank" rel="noopener noreferrer" aria-label="Selfie Tea Packaging on Pexels (opens in a new tab)">
+          <span class="zoom-badge" aria-hidden="true">↗</span>
+          <div class="thumb"><img src="https://images.pexels.com/photos/27509152/pexels-photo-27509152.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720" alt="Two tea boxes photographed on grass" loading="lazy"></div>
+          <div class="card-body"><h3>Selfie Tea Packaging</h3><p class="small">Product photography</p></div>
+        </a>
+        <a class="card work-card photo-link" href="https://www.pexels.com/photo/product-photoshoot-for-selfie-tea-27509161/" target="_blank" rel="noopener noreferrer" aria-label="Selfie Tea Outdoors on Pexels (opens in a new tab)">
+          <span class="zoom-badge" aria-hidden="true">↗</span>
+          <div class="thumb"><img src="https://images.pexels.com/photos/27509161/pexels-photo-27509161.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720" alt="Tea packaging against a natural backdrop" loading="lazy"></div>
+          <div class="card-body"><h3>Selfie Tea Outdoors</h3><p class="small">Product photography</p></div>
+        </a>
+      </div>
+    </details>
   </section>
 
   <section id="resume">
@@ -1047,7 +1062,7 @@
 <script>
   // Portfolio Category Filter
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const workCards = document.querySelectorAll('#work-grid .work-card');
+  const workCards = document.querySelectorAll('#work article.work-card');
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
@@ -1056,6 +1071,7 @@
       workCards.forEach(card => {
         card.hidden = !(cat === 'all' || card.dataset.cat === cat);
       });
+      document.querySelector('#more-behance .more-work-grid').hidden = !document.querySelector('#more-behance article:not([hidden])');
     });
   });
 
@@ -1079,7 +1095,7 @@
     window.portfolioAnalytics?.('artwork_preview');
   }
 
-  document.querySelectorAll('#work-grid .work-card').forEach(card => {
+  workCards.forEach(card => {
     card.addEventListener('click', e => { if (!e.target.closest('a')) openLightbox(card); });
     card.addEventListener('keydown', e => {
       if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLightbox(card); }
