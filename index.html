@@ -617,6 +617,16 @@
     .project-fallback { position:absolute; inset:0; display:grid; place-items:center; font-weight:600; color:var(--teal); padding:20px; text-align:center; }
     .lightbox-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     #lb-project { text-decoration:none; color:inherit; }
+  
+    /* Optional analytics preferences */
+    .analytics-choice { position: fixed; inset: auto 18px 18px auto; z-index: 39; width: min(340px, calc(100% - 36px)); padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-hover); font-size: 12.5px; line-height: 1.55; }
+    .analytics-choice[hidden] { display: none; }
+    .analytics-choice p { margin: 0 0 10px; color: var(--grey); }
+    .analytics-choice strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .analytics-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .analytics-actions .btn { padding: 7px 13px; font-size: 12px; }
+    .analytics-settings { background: none; border: 0; padding: 0; color: var(--grey); cursor: pointer; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
   </style>
 </head>
 <body>
@@ -917,7 +927,14 @@
 <footer>
   <span>© Athul Krishna R B · Graphic Designer, Dubai</span>
   <span>Branding · Print · Social Ads · AI Workflows</span>
+  <button type="button" class="analytics-settings" id="analytics-settings">Analytics preferences</button>
 </footer>
+<aside class="analytics-choice" id="analytics-choice" aria-label="Analytics preferences" hidden>
+  <strong>Analytics preferences</strong>
+  <p>May I use Google Analytics to understand portfolio visits and improve the site? Optional analytics cookies are off until you allow them. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Google privacy policy</a>.</p>
+  <div class="analytics-actions"><button type="button" class="btn btn-outline" id="analytics-deny">No thanks</button><button type="button" class="btn btn-primary" id="analytics-allow">Allow analytics</button></div>
+</aside>
+
 
 <!-- Image Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview">
@@ -965,6 +982,7 @@
     if (card.dataset.projectLink) projectLink.href = card.dataset.projectLink;
     else projectLink.removeAttribute('href');
     lightbox.classList.add('open');
+    window.portfolioAnalytics?.('artwork_preview');
   }
 
   document.querySelectorAll('.work-card').forEach(card => {
@@ -1010,6 +1028,7 @@
   document.getElementById('quick-brief').addEventListener('submit', e => {
     e.preventDefault();
     const { name, msg } = buildMessage();
+    window.portfolioAnalytics?.('email_contact_click');
     const subject = encodeURIComponent(`[${selectedTopic}] Inquiry from ${name}`);
     const body = encodeURIComponent(`Hi Athul,\n\n${msg}\n\n— ${name}`);
     window.location.href = `mailto:athulkrishnarbinoy@gmail.com?subject=${subject}&body=${body}`;
@@ -1017,9 +1036,65 @@
 
   document.getElementById('send-wa').addEventListener('click', () => {
     const { name, msg } = buildMessage();
+    window.portfolioAnalytics?.('whatsapp_contact_click');
     const text = encodeURIComponent(`Hi Athul, I'm reaching out regarding a *${selectedTopic}*.\n\nName: ${name}\n${msg ? 'Details: ' + msg : ''}`);
     window.open(`https://wa.me/971504330946?text=${text}`, '_blank', 'noopener');
   });
+</script>
+
+<script>
+(() => {
+  const id = 'G-3JNK64PJ1F', key = 'portfolio_analytics_consent_v1';
+  const panel = document.getElementById('analytics-choice');
+  let choice = null, active = false;
+  try { choice = localStorage.getItem(key); } catch (_) {}
+  function save(value) { choice = value; try { localStorage.setItem(key, value); } catch (_) {} }
+  window['ga-disable-' + id] = true;
+  function start() {
+    if (active || choice !== 'allow') return;
+    active = true;
+    window['ga-disable-' + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('consent', 'default', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js', new Date());
+    let ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).origin + '/' : ''; } catch (_) {}
+    gtag('config', id, {allow_google_signals:false, allow_ad_personalization_signals:false, page_location:location.origin + location.pathname, page_referrer:ref});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(tag);
+  }
+  function stop() {
+    window['ga-disable-' + id] = true;
+    if (active && window.gtag) gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    for (const c of document.cookie.split(';')) {
+      const name = c.split('=')[0].trim();
+      if (/^_ga(?:_|$)/.test(name)) {
+        for (const path of ['/', '/portfolio/']) {
+          document.cookie = name + '=; Max-Age=0; path=' + path;
+          document.cookie = name + '=; Max-Age=0; path=' + path + '; domain=' + location.hostname;
+        }
+      }
+    }
+    active = false;
+  }
+  window.portfolioAnalytics = function (name) { if (active && choice === 'allow' && window.gtag) gtag('event', name); };
+  document.getElementById('analytics-allow').addEventListener('click', () => { save('allow'); panel.hidden = true; start(); });
+  document.getElementById('analytics-deny').addEventListener('click', () => { const wasActive = active; save('deny'); panel.hidden = true; stop(); if (wasActive) location.reload(); });
+  document.getElementById('analytics-settings').addEventListener('click', () => { panel.hidden = !panel.hidden; if (!panel.hidden) document.getElementById('analytics-deny').focus(); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('mailto:')) window.portfolioAnalytics('email_contact_click');
+    else if (href.startsWith('https://wa.me/')) window.portfolioAnalytics('whatsapp_contact_click');
+    else if (href.includes('behance.net/')) window.portfolioAnalytics('behance_click');
+  });
+  if (choice === 'allow') start();
+  else if (choice !== 'deny') panel.hidden = false;
+})();
 </script>
 </body>
 </html>
