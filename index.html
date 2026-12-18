@@ -34,6 +34,11 @@ h3{font-weight:500;font-size:19px;margin:18px 0 8px;font-weight:500}
 .subtle .icon{width:56px;height:56px;border-radius:14px}.subtle .icon svg{width:30px;height:30px}
 footer{color:var(--grey);font-size:15px;line-height:1.7}
 .project-thumb{text-decoration:none;background:#f2f5f4;color:var(--ink)} .project-thumb img[hidden],.project-thumb .thumb-fallback[hidden]{display:none} .thumb-fallback{font-size:14px;font-weight:600;color:var(--teal);text-decoration:underline} .project-thumb:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Match the aspect ratios of the previous portfolio. */
+.thumb{height:auto;aspect-ratio:5 / 4;position:relative}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#photo .thumb{aspect-ratio:4 / 5}
 </style></head><body>
 
 <nav><b>Athulkrishna R B</b><span>Work&nbsp;&nbsp;·&nbsp;&nbsp;Photography&nbsp;&nbsp;·&nbsp;&nbsp;Résumé&nbsp;&nbsp;·&nbsp;&nbsp;Contact</span></nav>
