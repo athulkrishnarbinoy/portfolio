@@ -644,6 +644,19 @@
     .rating-message:empty { display:none; }
     @media(max-width:560px) { .rating-panel { padding:18px; gap:12px; } .rating-controls { gap:8px; } .rating-star { width:34px; } }
 
+      /* Private experiment: orange text selection and temporary sketching */
+    ::selection { background:#F08A3C; color:#23424A; }
+    ::-moz-selection { background:#F08A3C; color:#23424A; }
+    #pencil-layer { position:fixed; inset:0; width:100%; height:100%; z-index:2147483646; pointer-events:none; }
+    @media (hover:hover) and (pointer:fine) {
+      body, body * { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%2028l2.5-8.5L23%203l6%206L12.5%2025.5%204%2028z%22%20fill%3D%22%23F08A3C%22%20stroke%3D%22%2323424A%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M6.5%2019.5l6%206M20.5%205.5l6%206%22%20stroke%3D%22%2323424A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M4%2028l4-1.2L5.2%2024z%22%20fill%3D%22%2323424A%22%2F%3E%3Cpath%20d%3D%22M9%2021L23%207%22%20stroke%3D%22%23FFF0E3%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 28, crosshair; }
+      a, a *, button, button *, label, label *, select, select *, summary, summary *, [role="button"], [role="button"] *, [role="link"], [role="link"] *, [tabindex]:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"]) *, .work-card, .work-card *, .stack-card, .stack-card * { cursor:pointer; }
+      input:not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"], [contenteditable="true"] * { cursor:text; }
+      button:disabled, button:disabled * { cursor:not-allowed; }
+      html.pencil-drawing, html.pencil-drawing body, html.pencil-drawing body * { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%2028l2.5-8.5L23%203l6%206L12.5%2025.5%204%2028z%22%20fill%3D%22%23F08A3C%22%20stroke%3D%22%2323424A%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M6.5%2019.5l6%206M20.5%205.5l6%206%22%20stroke%3D%22%2323424A%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M4%2028l4-1.2L5.2%2024z%22%20fill%3D%22%2323424A%22%2F%3E%3Cpath%20d%3D%22M9%2021L23%207%22%20stroke%3D%22%23FFF0E3%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 28, crosshair; user-select:text; -webkit-user-select:text; }
+      html.pencil-selecting body, html.pencil-selecting body * { cursor:text; }
+    }
+
   </style>
 </head>
 <body>
@@ -1176,6 +1189,133 @@
   });
   if (submitted) message.textContent = 'Thank you for your feedback!';
   paint();
+})();
+</script>
+<canvas id="pencil-layer" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('pencil-layer');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const root = document.documentElement;
+  const interactive = "a,button,input,textarea,select,label,summary,[contenteditable=\"true\"],[role=\"button\"],[role=\"link\"],[tabindex]:not([tabindex=\"-1\"]),.work-card,.stack-card,.lightbox,.analytics-choice";
+  const strokes = [];
+  const hold = 3000, fade = 500;
+  let active = null, frame = 0, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    schedule();
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(render); }
+  function render(now) {
+    frame = 0;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,canvas.width/dpr,canvas.height/dpr);
+    for (let i = strokes.length - 1; i >= 0; i--) {
+      const s = strokes[i];
+      if (s.ended !== null && now >= s.ended + hold + fade) strokes.splice(i,1);
+    }
+    for (const s of strokes) {
+      const p = s.points;
+      const alpha = s.ended === null ? 1 : Math.max(0,Math.min(1,1-(now-s.ended-hold)/fade));
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = '#F08A3C'; ctx.fillStyle = '#F08A3C';
+      ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p[0].x-window.scrollX,p[0].y-window.scrollY);
+      if (p.length===1) {
+        ctx.arc(p[0].x-window.scrollX,p[0].y-window.scrollY,1.3,0,Math.PI*2);
+        ctx.fill();
+      } else {
+        for (let i=1;i<p.length;i++) ctx.lineTo(p[i].x-window.scrollX,p[i].y-window.scrollY);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (strokes.length) schedule();
+  }
+  function point(e) { return {x:e.clientX+window.scrollX,y:e.clientY+window.scrollY}; }
+  // Detect a glyph directly underneath the pencil tip. Do not snap to nearby
+  // text when the visitor is sketching on the background.
+  function touchedText(x,y) {
+    let node, offset;
+    if (document.caretPositionFromPoint) {
+      const hit = document.caretPositionFromPoint(x,y);
+      if (hit) { node=hit.offsetNode; offset=hit.offset; }
+    } else if (document.caretRangeFromPoint) {
+      const hit = document.caretRangeFromPoint(x,y);
+      if (hit) { node=hit.startContainer; offset=hit.startOffset; }
+    }
+    if (!node || node.nodeType!==3 || !node.parentElement || node.parentElement.closest(interactive)) return null;
+    const text=node.textContent;
+    for (const i of [offset,offset-1]) {
+      if (i<0 || i>=text.length || !text[i].trim()) continue;
+      const r=document.createRange();
+      r.setStart(node,i); r.setEnd(node,i+1);
+      if (!Array.from(r.getClientRects()).some(b=>x>=b.left-2 && x<=b.right+2 && y>=b.top+2 && y<=b.bottom-2)) continue;
+      const block=node.parentElement.closest('p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,dt,dd') || node.parentElement;
+      // Select touched words rather than a tiny fragment of a glyph.
+      let start=i,end=i+1;
+      while(start>0 && /[^\s.,;:!?()\[\]{}]/.test(text[start-1])) start--;
+      while(end<text.length && /[^\s.,;:!?()\[\]{}]/.test(text[end])) end++;
+      r.setStart(node,start);r.setEnd(node,end);
+      return {range:r,block};
+    }
+    return null;
+  }
+  function scratch(e) {
+    const hit=touchedText(e.clientX,e.clientY);
+    if (!hit || !active) return;
+    if (!active.selection) {
+      active.selection=hit.range.cloneRange();
+      active.selectionBlock=hit.block;
+      root.classList.add('pencil-scratching');
+    } else if (active.selectionBlock===hit.block) {
+      const r=active.selection;
+      if (r.compareBoundaryPoints(Range.START_TO_START,hit.range)>0) r.setStart(hit.range.startContainer,hit.range.startOffset);
+      if (r.compareBoundaryPoints(Range.END_TO_END,hit.range)<0) r.setEnd(hit.range.endContainer,hit.range.endOffset);
+    } else return;
+    const selected=window.getSelection();
+    if (selected) {selected.removeAllRanges();selected.addRange(active.selection.cloneRange());}
+  }
+  function end(e) {
+    if (!active || (e && e.pointerId !== undefined && active.id !== e.pointerId)) return;
+    active.ended = performance.now(); active = null;
+    root.classList.remove('pencil-drawing','pencil-scratching');
+    schedule();
+  }
+  window.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' || e.button !== 0 || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || active) return;
+    if (!(e.target instanceof Element) || e.target.closest(interactive)) return;
+    // Let the browser handle all controls and normal keyboard-modified selections.
+    e.preventDefault();
+    window.getSelection()?.removeAllRanges();
+    active = {id:e.pointerId,points:[point(e)],ended:null,selection:null,selectionBlock:null};
+    strokes.push(active);
+    root.classList.add('pencil-drawing');
+    schedule();
+  },{passive:false});
+  window.addEventListener('pointermove', e => {
+    if (!active || active.id !== e.pointerId) return;
+    if (!(e.buttons & 1)) { end(e); return; }
+    const events = e.getCoalescedEvents?.() || [e];
+    for (const p of events.length ? events : [e]) {
+      active.points.push(point(p));
+      scratch(p);
+    }
+    schedule();
+  },{passive:true});
+  window.addEventListener('pointerup',end);
+  window.addEventListener('pointercancel',end);
+  window.addEventListener('blur',() => {end();root.classList.remove('pencil-selecting');});
+  window.addEventListener('keydown',e=>{if(e.key==='Shift'&&!active) root.classList.add('pencil-selecting');});
+  window.addEventListener('keyup',e=>{if(e.key==='Shift') root.classList.remove('pencil-selecting');});
+  document.addEventListener('dragstart',e=>{if(active)e.preventDefault();});
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',resize);
+  resize();
 })();
 </script>
 </body>
