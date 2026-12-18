@@ -116,7 +116,26 @@
       height: 8px;
       border-radius: 50%;
       background: var(--teal);
-      box-shadow: 0 0 0 4px rgba(47, 143, 150, .18);
+      box-shadow: 0 0 0 3px rgba(47, 143, 150, .12);
+      position: relative;
+      flex: 0 0 8px;
+    }
+    .status-dot::before, .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: rgba(47, 143, 150, .35);
+      pointer-events: none;
+      animation: availability-ripple 2.4s ease-out infinite;
+    }
+    .status-dot::after { animation-delay: -1.2s; }
+    @keyframes availability-ripple {
+      0% { transform: scale(1); opacity: .85; }
+      80%, 100% { transform: scale(2.85); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot::before, .status-dot::after { animation: none; opacity: 0; }
     }
     .eyebrow {
       color: var(--orange);
