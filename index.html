@@ -612,6 +612,16 @@
   
     .portfolio-outlink { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .portfolio-outlink:hover { text-decoration-thickness: 2px; }
+    .more-work { margin-top: 22px; }
+    .more-work summary { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; min-height: 44px; list-style: none; cursor: pointer; }
+    .more-work summary::-webkit-details-marker { display: none; }
+    .more-work-chevron { display: inline-block; }
+    .more-work[open] .more-work-chevron { transform: rotate(180deg); }
+    .more-work-grid { margin: 12px 0 16px; }
+    .extra-work-cover { background: var(--mint); border-radius: 13px; padding: 16px; min-height: 110px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; color: var(--ink); }
+    .extra-work-cover strong { align-self: flex-end; color: var(--teal); font-size: 42px; line-height: 1; }
+    .extra-work-card:nth-child(even) .extra-work-cover { background: var(--peach); }
+    .more-work-profile { display: inline-block; padding: 9px 0; }
     .photo-link:focus-visible .zoom-badge { opacity: 1; transform: scale(1); }
     #work .thumb { aspect-ratio: 5 / 4; }
     #photo .thumb { aspect-ratio: 4 / 5; }
@@ -820,6 +830,20 @@
         <div class="card-body"><h3>YouTube Thumbnails</h3><p class="small">Digital · Video</p></div>
       </article>
     </div>
+    <details class="more-work" id="more-behance">
+      <summary class="portfolio-outlink">More projects on Behance <span class="more-work-chevron" aria-hidden="true">▾</span></summary>
+      <div class="grid more-work-grid">
+        <a class="card work-card extra-work-card" href="https://www.behance.net/gallery/150191195/Social-Media-ADs-For-PWIP-on-3-sizes" target="_blank" rel="noopener noreferrer">
+          <div class="extra-work-cover" aria-hidden="true"><span>BEHANCE PROJECT</span><strong>01</strong><span>↗</span></div>
+          <div class="card-body"><h3>PWIP Social Media Ads</h3><p class="small">Digital · Three ad formats</p></div>
+        </a>
+        <a class="card work-card extra-work-card" href="https://www.behance.net/gallery/156278749/Sunboard" target="_blank" rel="noopener noreferrer">
+          <div class="extra-work-cover" aria-hidden="true"><span>BEHANCE PROJECT</span><strong>02</strong><span>↗</span></div>
+          <div class="card-body"><h3>Sunboard</h3><p class="small">Print · Signage design</p></div>
+        </a>
+      </div>
+      <a class="portfolio-outlink more-work-profile" href="https://www.behance.net/athulkrishna50" target="_blank" rel="noopener noreferrer">See all projects on Behance <span aria-hidden="true">↗</span></a>
+    </details>
   </section>
 
   <section class="subtle" id="projects">
@@ -997,7 +1021,6 @@
 <footer>
   <span>© Athul Krishna R B · Graphic Designer, Dubai</span>
   <span>Branding · Print · Social Ads · AI Workflows</span>
-  <a class="portfolio-outlink" href="https://www.behance.net/athulkrishna50" target="_blank" rel="noopener noreferrer">More projects on Behance <span aria-hidden="true">↗</span></a>
   <button type="button" class="analytics-settings" id="analytics-settings">Analytics preferences</button>
 </footer>
 <aside class="analytics-choice" id="analytics-choice" aria-label="Analytics preferences" hidden>
@@ -1380,6 +1403,11 @@
     let i=0;
     const line=innerHeight*.47;
     for(let j=0;j<entries.length;j++) if(entries[j].el.getBoundingClientRect().top<=line) i=j;
+    // A short final section may never reach the usual trigger line before scrolling runs out.
+    const last=entries[entries.length-1];
+    const lastBounds=last.el.getBoundingClientRect();
+    const atEnd=document.documentElement.scrollHeight-(window.scrollY+innerHeight)<=32;
+    if(last.selector==='#portfolio-feedback' && atEnd && lastBounds.top<innerHeight && lastBounds.bottom>0) i=entries.length-1;
     const item=entries[i];
     root.classList.toggle('mascot-right',Boolean(item.right && !privacyOpen));
     if(i!==current) {current=i;speech.textContent=item.message;}
