@@ -627,6 +627,23 @@
     .analytics-actions .btn { padding: 7px 13px; font-size: 12px; }
     .analytics-settings { background: none; border: 0; padding: 0; color: var(--grey); cursor: pointer; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
+  
+    /* Private portfolio feedback */
+    #portfolio-feedback { padding-top: 8px; padding-bottom: 36px; }
+    .rating-panel { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px 30px; padding:20px 24px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+    .rating-copy h3 { margin:0 0 4px; font-size:15px; }
+    .rating-copy p { margin:0; color:var(--grey); font-size:12px; line-height:1.55; }
+    .rating-controls { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+    .rating-stars { display:flex; gap:4px; align-items:center; }
+    .rating-star { width:38px; height:40px; background:none; border:0; border-radius:8px; padding:3px; color:var(--muted); font-size:25px; line-height:1; cursor:pointer; transition:color .15s ease; }
+    .rating-star.is-filled { color:#B66A2C; }
+    .rating-star:disabled { cursor:default; }
+    .rating-submit { padding:8px 15px; font-size:12px; }
+    .rating-submit:disabled { opacity:.48; cursor:default; transform:none; }
+    .rating-message { flex-basis:100%; margin:0; font-size:12px; color:var(--grey); }
+    .rating-message:empty { display:none; }
+    @media(max-width:560px) { .rating-panel { padding:18px; gap:12px; } .rating-controls { gap:8px; } .rating-star { width:34px; } }
+
   </style>
 </head>
 <body>
@@ -922,6 +939,26 @@
       </form>
     </div>
   </section>
+
+  <section id="portfolio-feedback" aria-labelledby="rating-title">
+    <form class="rating-panel" id="portfolio-rating">
+      <div class="rating-copy">
+        <h3 id="rating-title">How was my portfolio?</h3>
+        <p>Leave a private rating. Your feedback won’t be displayed publicly.</p>
+      </div>
+      <div class="rating-controls">
+        <div class="rating-stars" role="group" aria-label="Choose a rating from 1 to 5 stars">
+          <button type="button" class="rating-star" data-rating="1" aria-label="1 star" aria-pressed="false">☆</button>
+          <button type="button" class="rating-star" data-rating="2" aria-label="2 stars" aria-pressed="false">☆</button>
+          <button type="button" class="rating-star" data-rating="3" aria-label="3 stars" aria-pressed="false">☆</button>
+          <button type="button" class="rating-star" data-rating="4" aria-label="4 stars" aria-pressed="false">☆</button>
+          <button type="button" class="rating-star" data-rating="5" aria-label="5 stars" aria-pressed="false">☆</button>
+        </div>
+        <button class="btn btn-outline rating-submit" type="submit" disabled>Submit rating</button>
+      </div>
+      <p class="rating-message" id="rating-message" role="status" aria-live="polite"></p>
+    </form>
+  </section>
 </main>
 
 <footer>
@@ -1080,7 +1117,7 @@
     }
     active = false;
   }
-  window.portfolioAnalytics = function (name) { if (active && choice === 'allow' && window.gtag) gtag('event', name); };
+  window.portfolioAnalytics = function (name, params = {}) { if (!active || choice !== 'allow' || !window.gtag) return false; gtag('event', name, params); return true; };
   document.getElementById('analytics-allow').addEventListener('click', () => { save('allow'); panel.hidden = true; start(); });
   document.getElementById('analytics-deny').addEventListener('click', () => { const wasActive = active; save('deny'); panel.hidden = true; stop(); if (wasActive) location.reload(); });
   document.getElementById('analytics-settings').addEventListener('click', () => { panel.hidden = !panel.hidden; if (!panel.hidden) document.getElementById('analytics-deny').focus(); });
@@ -1094,6 +1131,51 @@
   });
   if (choice === 'allow') start();
   else if (choice !== 'deny') panel.hidden = false;
+})();
+</script>
+
+<script>
+(() => {
+  const form = document.getElementById('portfolio-rating');
+  const stars = Array.from(form.querySelectorAll('.rating-star'));
+  const submit = form.querySelector('.rating-submit');
+  const message = document.getElementById('rating-message');
+  const key = 'portfolio_rating_submission_v1';
+  let selected = 0, submitted = false;
+  try { const saved = Number(localStorage.getItem(key)); if (Number.isInteger(saved) && saved >= 1 && saved <= 5) { selected = saved; submitted = true; } } catch (_) {}
+  function paint(value = selected) {
+    stars.forEach(star => {
+      const n = Number(star.dataset.rating);
+      star.classList.toggle('is-filled', n <= value);
+      star.textContent = n <= value ? '★' : '☆';
+      star.setAttribute('aria-pressed', String(n === selected));
+      star.disabled = submitted;
+    });
+    submit.disabled = selected === 0 || submitted;
+    submit.textContent = submitted ? 'Rating submitted' : 'Submit rating';
+  }
+  stars.forEach(star => {
+    star.addEventListener('click', () => { if (submitted) return; selected = Number(star.dataset.rating); message.textContent = ''; paint(); });
+    star.addEventListener('mouseenter', () => { if (!submitted) paint(Number(star.dataset.rating)); });
+    star.addEventListener('mouseleave', () => paint());
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (submitted || !Number.isInteger(selected) || selected < 1 || selected > 5) return;
+    if (!window.portfolioAnalytics?.('portfolio_rating_' + selected, {value:selected})) {
+      message.textContent = 'Please allow optional analytics to send your rating, then select Submit rating again.';
+      const panel = document.getElementById('analytics-choice');
+      panel.hidden = false;
+      document.getElementById('analytics-allow').focus();
+      return;
+    }
+    submitted = true;
+    try { localStorage.setItem(key, String(selected)); } catch (_) {}
+    message.textContent = 'Thank you for your feedback!';
+    paint();
+  });
+  if (submitted) message.textContent = 'Thank you for your feedback!';
+  paint();
 })();
 </script>
 </body>
