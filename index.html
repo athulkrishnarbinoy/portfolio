@@ -662,7 +662,7 @@
     .portfolio-mascot { position:fixed; left:14px; bottom:max(16px, env(safe-area-inset-bottom)); width:min(246px, calc(100vw - 28px)); display:flex; align-items:center; gap:5px; z-index:34; pointer-events:none; transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .22s ease; }
     .portfolio-mascot.mascot-right { transform:translateX(calc(100vw - 100% - 28px)); flex-direction:row-reverse; }
     .portfolio-mascot[hidden], .portfolio-mascot.mascot-obscured { display:none; }
-    .mascot-art { width:100px; height:97px; flex:0 0 100px; display:flex; align-items:center; justify-content:center; animation:mascot-bob 2.4s ease-in-out infinite; }
+    .mascot-art { width:100px; height:97px; flex:0 0 100px; display:flex; align-items:center; justify-content:center; animation:mascot-bob 2.4s ease-in-out infinite; pointer-events:auto; cursor:pointer; border-radius:50%; }
     .mascot-art img { display:block; width:100%; height:auto; object-fit:contain; transform:rotate(var(--mascot-tilt, 0deg)); transition:transform .24s ease,opacity .18s ease; filter:drop-shadow(0 5px 8px rgba(35,66,74,.1)); }
     .mascot-speech { position:relative; flex:1; min-width:0; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:11px 13px; box-shadow:var(--shadow); font-size:12.5px; line-height:1.45; font-weight:600; }
     .mascot-dismiss { position:absolute; top:-8px; right:-5px; width:24px; height:24px; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--grey); line-height:1; padding:0; display:grid; place-items:center; font-size:17px; cursor:pointer; pointer-events:auto; box-shadow:0 3px 8px rgba(35,66,74,.08); }
@@ -1334,7 +1334,7 @@
 </script>
 
 <aside class="portfolio-mascot" id="portfolio-mascot" aria-label="Portfolio companion" hidden>
-  <div class="mascot-art"><img id="mascot-expression" alt="" width="400" height="384" decoding="async"></div>
+  <a class="mascot-art" href="https://www.linkedin.com/in/athulkrishna-binoy-682709189/" target="_blank" rel="noopener noreferrer" aria-label="Open Athul’s LinkedIn profile in a new tab" title="Connect with me on LinkedIn"><img id="mascot-expression" alt="" width="400" height="384" decoding="async"></a>
   <div class="mascot-speech"><span id="mascot-message">Hey, I'm Athul! 👋</span><button class="mascot-dismiss" id="mascot-dismiss" type="button" aria-label="Hide portfolio companion">×</button></div>
 </aside>
 
