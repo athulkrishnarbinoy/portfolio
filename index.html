@@ -610,6 +610,9 @@
       padding-bottom: 40px;
     }
   
+    .portfolio-outlink { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .portfolio-outlink:hover { text-decoration-thickness: 2px; }
+    .photo-link:focus-visible .zoom-badge { opacity: 1; transform: scale(1); }
     #work .thumb { aspect-ratio: 5 / 4; }
     #photo .thumb { aspect-ratio: 4 / 5; }
     #work .thumb img, #photo .thumb img { position:absolute; inset:0; width:100%; height:100%; object-position:center; }
@@ -853,38 +856,41 @@
 
   <section id="photo">
     <p class="eyebrow">Behind the Camera</p>
-    <h2>Photography</h2>
+    <div class="section-head">
+      <h2>Photography</h2>
+      <a class="portfolio-outlink" href="https://www.pexels.com/@athulkrishna-r-binoy-248391950/" target="_blank" rel="noopener noreferrer">View my Pexels profile <span aria-hidden="true">↗</span></a>
+    </div>
     <div class="grid">
-      <article class="card work-card" tabindex="0">
-        <span class="zoom-badge" aria-hidden="true">⤢</span>
+      <a class="card work-card photo-link" href="https://www.pexels.com/ro-ro/fotografie/vehicul-rapid-iute-motocicleta-16107907/" target="_blank" rel="noopener noreferrer" aria-label="Harley-Davidson on Pexels (opens in a new tab)">
+        <span class="zoom-badge" aria-hidden="true">↗</span>
         <div class="thumb"><img src="https://images.pexels.com/photos/16107907/pexels-photo-16107907.jpeg?auto=compress&cs=tinysrgb&w=720" alt="Harley-Davidson" loading="lazy"></div>
         <div class="card-body"><h3>Harley-Davidson</h3><p class="small">Automotive</p></div>
-      </article>
-      <article class="card work-card" tabindex="0">
-        <span class="zoom-badge" aria-hidden="true">⤢</span>
+      </a>
+      <a class="card work-card photo-link" href="https://www.pexels.com/photo/product-photoshoot-for-selfie-tea-27509157/" target="_blank" rel="noopener noreferrer" aria-label="Selfie Tea on Pexels (opens in a new tab)">
+        <span class="zoom-badge" aria-hidden="true">↗</span>
         <div class="thumb"><img src="https://images.pexels.com/photos/27509157/pexels-photo-27509157.jpeg?auto=compress&cs=tinysrgb&w=720" alt="Selfie Tea" loading="lazy"></div>
         <div class="card-body"><h3>Selfie Tea</h3><p class="small">Product</p></div>
-      </article>
-      <article class="card work-card" tabindex="0">
-        <span class="zoom-badge" aria-hidden="true">⤢</span>
+      </a>
+      <a class="card work-card photo-link" href="https://www.pexels.com/photo/ginger-cat-sitting-by-a-window-19656312/" target="_blank" rel="noopener noreferrer" aria-label="Ginger Cat on Pexels (opens in a new tab)">
+        <span class="zoom-badge" aria-hidden="true">↗</span>
         <div class="thumb"><img src="https://images.pexels.com/photos/19656312/pexels-photo-19656312.jpeg?auto=compress&cs=tinysrgb&w=720" alt="Ginger Cat" loading="lazy"></div>
         <div class="card-body"><h3>Ginger Cat</h3><p class="small">Animals</p></div>
-      </article>
-      <article class="card work-card" tabindex="0">
-        <span class="zoom-badge" aria-hidden="true">⤢</span>
+      </a>
+      <a class="card work-card photo-link" href="https://www.pexels.com/photo/glass-bottle-on-a-beach-12437670/" target="_blank" rel="noopener noreferrer" aria-label="Glass Bottle on Pexels (opens in a new tab)">
+        <span class="zoom-badge" aria-hidden="true">↗</span>
         <div class="thumb"><img src="https://images.pexels.com/photos/12437670/pexels-photo-12437670.jpeg?auto=compress&cs=tinysrgb&w=720" alt="Glass Bottle" loading="lazy"></div>
         <div class="card-body"><h3>Glass Bottle</h3><p class="small">Still life</p></div>
-      </article>
-      <article class="card work-card" tabindex="0">
-        <span class="zoom-badge" aria-hidden="true">⤢</span>
+      </a>
+      <a class="card work-card photo-link" href="https://www.pexels.com/photo/product-photoshoot-for-selfie-tea-27509150/" target="_blank" rel="noopener noreferrer" aria-label="Selfie Tea Display on Pexels (opens in a new tab)">
+        <span class="zoom-badge" aria-hidden="true">↗</span>
         <div class="thumb"><img src="https://images.pexels.com/photos/27509150/pexels-photo-27509150.jpeg?auto=compress&cs=tinysrgb&w=720" alt="Selfie Tea Display" loading="lazy"></div>
         <div class="card-body"><h3>Selfie Tea Display</h3><p class="small">Product</p></div>
-      </article>
-      <article class="card work-card" tabindex="0">
-        <span class="zoom-badge" aria-hidden="true">⤢</span>
+      </a>
+      <a class="card work-card photo-link" href="https://www.pexels.com/photo/white-dog-in-a-forest-in-sunlight-16798205/" target="_blank" rel="noopener noreferrer" aria-label="Dog in Sunlight on Pexels (opens in a new tab)">
+        <span class="zoom-badge" aria-hidden="true">↗</span>
         <div class="thumb"><img src="https://images.pexels.com/photos/16798205/pexels-photo-16798205.jpeg?auto=compress&cs=tinysrgb&w=720" alt="Dog in Sunlight" loading="lazy"></div>
         <div class="card-body"><h3>Dog in Sunlight</h3><p class="small">Animals</p></div>
-      </article>
+      </a>
     </div>
   </section>
 
@@ -991,6 +997,7 @@
 <footer>
   <span>© Athul Krishna R B · Graphic Designer, Dubai</span>
   <span>Branding · Print · Social Ads · AI Workflows</span>
+  <a class="portfolio-outlink" href="https://www.behance.net/athulkrishna50" target="_blank" rel="noopener noreferrer">More projects on Behance <span aria-hidden="true">↗</span></a>
   <button type="button" class="analytics-settings" id="analytics-settings">Analytics preferences</button>
 </footer>
 <aside class="analytics-choice" id="analytics-choice" aria-label="Analytics preferences" hidden>
@@ -1029,7 +1036,7 @@
     });
   });
 
-  // Lightbox for Portfolio & Photography
+  // Lightbox for design projects
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
   const lbTitle = document.getElementById('lb-title');
@@ -1049,7 +1056,7 @@
     window.portfolioAnalytics?.('artwork_preview');
   }
 
-  document.querySelectorAll('.work-card').forEach(card => {
+  document.querySelectorAll('#work-grid .work-card').forEach(card => {
     card.addEventListener('click', e => { if (!e.target.closest('a')) openLightbox(card); });
     card.addEventListener('keydown', e => {
       if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLightbox(card); }
