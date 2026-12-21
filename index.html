@@ -684,6 +684,32 @@
     @media (max-width:600px) { .portfolio-mascot { width:min(192px,calc(100vw - 20px)); left:10px; bottom:max(10px,env(safe-area-inset-bottom)); gap:3px; } .portfolio-mascot.mascot-right { transform:translateX(calc(100vw - 100% - 20px)); } .mascot-art { width:64px; height:62px; flex-basis:64px; } .mascot-speech { padding:8px 10px; border-radius:13px; font-size:11px; } .mascot-dismiss { width:23px; height:23px; } }
     @media(prefers-reduced-motion:reduce) { .portfolio-mascot,.mascot-art img { transition:none; } .mascot-art { animation:none; } }
 
+
+    .impact { padding-top: 20px; padding-bottom: 24px; }
+    .impact h2 { margin-bottom: 18px; }
+    .impact-band {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .impact-metric { display:flex; gap:14px; align-items:flex-start; padding:22px 24px; }
+    .impact-metric + .impact-metric { border-inline-start: 1px solid var(--line); }
+    .impact-metric .icon { flex:none; margin: 2px 0 0; width:40px; height:40px; border-radius:12px; color:#236A70; }
+    .impact-metric .icon svg { width:23px; height:23px; stroke:currentColor; }
+    .impact-metric .icon.peach { color:#9A4B1B; }
+    .impact-number { margin:0; color:#236A70; font-size:clamp(25px,3vw,36px); font-weight: 600; letter-spacing:-.05em; line-height:1.13; font-variant-numeric:tabular-nums; }
+    .impact-number span { font-size:.53em; letter-spacing:0; font-weight: 500; margin-inline-start:3px; }
+    .impact-metric:nth-child(2) .impact-number { color:#9A4B1B; }
+    .impact-label { margin:6px 0 3px; font-size:15px; font-weight: 600; line-height:1.4; }
+    .impact-metric .small { margin:0; line-height:1.5; }
+    @media (max-width: 880px) and (min-width: 701px) {
+      .impact-metric { flex-direction:column; gap:10px; padding:18px; }
+    }
+    @media (max-width:700px) {
+      .impact-band { grid-template-columns:1fr; }
+      .impact-metric { padding:17px 18px; }
+      .impact-metric + .impact-metric { border-inline-start:0; border-top:1px solid var(--line); }
+    }
   </style>
 </head>
 <body>
@@ -757,6 +783,25 @@
     </div>
   </section>
 
+
+  <section class="impact" id="impact" aria-labelledby="impact-title">
+    <h2 id="impact-title">Design in numbers</h2>
+    <div class="impact-band">
+      <div class="impact-metric">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M7.5 15l4-4 3 2 5-6m-4 0h4v4"/></svg></div>
+        <div><p class="impact-number">7k to 25k</p><h3 class="impact-label">PWIP Instagram followers</h3><p class="small">contributed to growth through social design &amp; campaigns</p></div>
+      </div>
+      <div class="impact-metric">
+        <div class="icon peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="13" height="13" rx="3"/><path d="M4 8v10a2 2 0 0 0 2 2h10m-6-7 2-2 2 2 2-3 2 3"/><circle cx="11" cy="8" r=".7"/></svg></div>
+        <div><p class="impact-number">200+</p><h3 class="impact-label">Instagram posts created</h3><p class="small">for Drawings By Me, generating customer leads</p></div>
+      </div>
+      <div class="impact-metric">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4zm0 0v9l8 4 8-4V8m-8 4v9M8 6l8 4v3"/></svg></div>
+        <div><p class="impact-number">30+ <span>/ day</span></p><h3 class="impact-label">custom print orders</h3><p class="small">design-to-delivery workflow with AI automation</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="work">
     <p class="eyebrow">Selected Work</p>
     <div class="section-head">
@@ -821,20 +866,20 @@
         <div class="card-body"><h3>Digital Marketing Ads</h3><p class="small">Digital · Meta Ads</p></div>
       </article>
 
+      <article class="card work-card" data-cat="digital" tabindex="0" data-project-link="https://www.behance.net/gallery/238811147/Greeting-Posts">
+        <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/fbfc4c238811147.Y3JvcCwzODM1LDMwMDAsODI1LDA.png" alt="Greeting Posts" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/238811147/Greeting-Posts" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
+        <div class="card-body"><h3>Greeting Posts</h3><p class="small">Digital · Social</p></div>
+      </article>
+      <article class="card work-card" data-cat="digital" tabindex="0" data-project-link="https://www.behance.net/gallery/160470161/youtube-thumbails">
+        <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/935568160470161.Y3JvcCwxNDc0LDExNTMsMTg5LDA.png" alt="YouTube Thumbnails" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/160470161/youtube-thumbails" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
+        <div class="card-body"><h3>YouTube Thumbnails</h3><p class="small">Digital · Video</p></div>
+      </article>
+
 
     </div>
     <details class="more-work" id="more-behance">
       <summary class="portfolio-outlink">More projects on Behance <span class="more-work-chevron" aria-hidden="true">▾</span></summary>
-      <div class="grid more-work-grid">
-        <article class="card work-card" data-cat="digital" tabindex="0" data-project-link="https://www.behance.net/gallery/238811147/Greeting-Posts">
-          <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/fbfc4c238811147.Y3JvcCwzODM1LDMwMDAsODI1LDA.png" alt="Greeting Posts" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/238811147/Greeting-Posts" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
-          <div class="card-body"><h3>Greeting Posts</h3><p class="small">Digital · Social</p></div>
-        </article>
-        <article class="card work-card" data-cat="digital" tabindex="0" data-project-link="https://www.behance.net/gallery/160470161/youtube-thumbails">
-          <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/935568160470161.Y3JvcCwxNDc0LDExNTMsMTg5LDA.png" alt="YouTube Thumbnails" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="project-fallback" href="https://www.behance.net/gallery/160470161/youtube-thumbails" target="_blank" rel="noopener noreferrer" hidden>View project on Behance</a></div>
-          <div class="card-body"><h3>YouTube Thumbnails</h3><p class="small">Digital · Video</p></div>
-        </article>
-      </div>
+      <div class="grid more-work-grid" hidden></div>
       <div class="more-work-links">
         <a class="portfolio-outlink" href="https://www.behance.net/athulkrishna50" target="_blank" rel="noopener noreferrer">See all projects on Behance <span aria-hidden="true">↗</span></a>
         <a href="https://www.behance.net/gallery/150191195/Social-Media-ADs-For-PWIP-on-3-sizes" target="_blank" rel="noopener noreferrer">PWIP Social Media Ads ↗</a>
