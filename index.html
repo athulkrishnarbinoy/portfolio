@@ -949,7 +949,8 @@
   const number = document.getElementById('impact-pexels-number');
   const total = source?.textContent.match(/^\s*(\d[\d,]*)\s+views on Pexels\b/i)?.[1];
   if (!total || !card || !number) return;
-  number.textContent = total;
+  const count = Number(total.replace(/,/g, ''));
+  number.textContent = count >= 100000 ? (Math.floor(count / 100000) * 100) + 'k+' : total;
   card.parentElement.classList.add('has-pexels');
   card.hidden = false;
 })();
