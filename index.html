@@ -710,6 +710,19 @@
       .impact-metric { padding:17px 18px; }
       .impact-metric + .impact-metric { border-inline-start:0; border-top:1px solid var(--line); }
     }
+
+    .impact-metric[hidden] { display:none; }
+    .impact-band.has-pexels { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .impact-band.has-pexels .impact-metric { gap:11px; padding-inline:16px; }
+    @media (max-width:960px) and (min-width:701px) {
+      .impact-band.has-pexels { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .impact-band.has-pexels .impact-metric { flex-direction:row; }
+      .impact-band.has-pexels .impact-metric:nth-child(3) { border-inline-start:0; }
+      .impact-band.has-pexels .impact-metric:nth-child(n+3) { border-top:1px solid var(--line); }
+    }
+    @media (max-width:700px) {
+      .impact-band.has-pexels { grid-template-columns:1fr; }
+    }
   </style>
 </head>
 <body>
@@ -798,6 +811,10 @@
       <div class="impact-metric">
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4zm0 0v9l8 4 8-4V8m-8 4v9M8 6l8 4v3"/></svg></div>
         <div><p class="impact-number">30+ <span>/ day</span></p><h3 class="impact-label">custom print orders</h3><p class="small">design-to-delivery workflow with AI automation</p></div>
+      </div>
+      <div class="impact-metric" id="impact-pexels" hidden>
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+        <div><p class="impact-number" id="impact-pexels-number"></p><h3 class="impact-label">Lifetime Pexels views</h3><p class="small">Across my photography portfolio</p></div>
       </div>
     </div>
   </section>
@@ -925,6 +942,18 @@
     <div class="section-head">
       <h2>Photography</h2>
       <a class="portfolio-outlink pexels-view-count" id="pexels-view-count" href="https://www.pexels.com/@athulkrishna-r-binoy-248391950/" target="_blank" rel="noopener noreferrer">618,953 views on Pexels <span aria-hidden="true">↗</span></a>
+      <script>
+(() => {
+  const source = document.getElementById('pexels-view-count');
+  const card = document.getElementById('impact-pexels');
+  const number = document.getElementById('impact-pexels-number');
+  const total = source?.textContent.match(/^\s*(\d[\d,]*)\s+views on Pexels\b/i)?.[1];
+  if (!total || !card || !number) return;
+  number.textContent = total;
+  card.parentElement.classList.add('has-pexels');
+  card.hidden = false;
+})();
+      </script>
     </div>
     <div class="grid">
       <a class="card work-card photo-link" href="https://www.pexels.com/photo/shiny-race-motorcycle-16107907/" target="_blank" rel="noopener noreferrer" aria-label="Harley-Davidson on Pexels (opens in a new tab)">
