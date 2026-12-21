@@ -685,35 +685,35 @@
     @media(prefers-reduced-motion:reduce) { .portfolio-mascot,.mascot-art img { transition:none; } .mascot-art { animation:none; } }
 
 
-    .impact { padding-top: 20px; padding-bottom: 24px; }
-    .impact h2 { margin-bottom: 18px; }
+    .impact { padding-top: 16px; padding-bottom: 18px; }
+    .impact h2 { margin-bottom: 13px; font-size:clamp(21px,2.35vw,27px); }
     .impact-band {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius); box-shadow: var(--shadow);
+      border-radius: 16px;
     }
-    .impact-metric { display:flex; gap:14px; align-items:flex-start; padding:22px 24px; }
+    .impact-metric { display:flex; gap:10px; align-items:flex-start; padding:15px 16px; }
     .impact-metric + .impact-metric { border-inline-start: 1px solid var(--line); }
-    .impact-metric .icon { flex:none; margin: 2px 0 0; width:40px; height:40px; border-radius:12px; color:#236A70; }
-    .impact-metric .icon svg { width:23px; height:23px; stroke:currentColor; }
+    .impact-metric .icon { flex:none; margin: 2px 0 0; width:30px; height:30px; border-radius:9px; color:#236A70; }
+    .impact-metric .icon svg { width:17px; height:17px; stroke:currentColor; }
     .impact-metric .icon.peach { color:#9A4B1B; }
-    .impact-number { margin:0; color:#236A70; font-size:clamp(25px,3vw,36px); font-weight: 600; letter-spacing:-.05em; line-height:1.13; font-variant-numeric:tabular-nums; }
+    .impact-number { margin:0; color:#236A70; font-size:clamp(20px,2.25vw,27px); font-weight: 600; letter-spacing:-.05em; line-height:1.13; font-variant-numeric:tabular-nums; }
     .impact-number span { font-size:.53em; letter-spacing:0; font-weight: 500; margin-inline-start:3px; }
     .impact-metric:nth-child(2) .impact-number { color:#9A4B1B; }
-    .impact-label { margin:6px 0 3px; font-size:15px; font-weight: 600; line-height:1.4; }
-    .impact-metric .small { margin:0; line-height:1.5; }
+    .impact-label { margin:4px 0 2px; font-size:13.5px; font-weight: 600; line-height:1.4; }
+    .impact-metric .small { margin:0; font-size:13px; line-height:1.45; }
     @media (max-width: 880px) and (min-width: 701px) {
-      .impact-metric { flex-direction:column; gap:10px; padding:18px; }
+      .impact-metric { flex-direction:column; gap:8px; padding:14px; }
     }
     @media (max-width:700px) {
       .impact-band { grid-template-columns:1fr; }
-      .impact-metric { padding:17px 18px; }
+      .impact-metric { padding:13px 15px; }
       .impact-metric + .impact-metric { border-inline-start:0; border-top:1px solid var(--line); }
     }
 
     .impact-metric[hidden] { display:none; }
     .impact-band.has-pexels { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    .impact-band.has-pexels .impact-metric { gap:11px; padding-inline:16px; }
+    .impact-band.has-pexels .impact-metric { gap:9px; padding-inline:14px; }
     @media (max-width:960px) and (min-width:701px) {
       .impact-band.has-pexels { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .impact-band.has-pexels .impact-metric { flex-direction:row; }
